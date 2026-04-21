@@ -1,5 +1,20 @@
 # 变更记录
 
+## Beta 4: 标签页、闲置自动锁定、改主密码
+
+- **标签页：一个窗口里同时开几份档案**（`App::tabs`、`tab_bar`）
+  - 顶上一排标签，写档案名（新建中写 "New · 名字"、解锁中写 "Unlock · 名字"、开始页写 "New Tab"）；"+ New Tab" 开一个新的开始页，× 关掉，只剩一个时关掉变回开始页。
+  - 同一份档案已经在别的标签页里时，再打开或新建它提示 "That profile is already open in another tab."
+- **闲置自动锁定**（新文件 `config.rs` 的 `AutoLockTimeout`、`AppConfig`；`App::subscription` 每秒查一次）
+  - 设置里选 Never、1、5、15、30 分钟或 1 小时，默认 Never；这么久没有点击或输入，所有开着档案的标签页回到开始页。
+  - 设置存在 `~/.config/account-manager/config.conf`（`auto_lock_seconds=`），所有档案共用。
+- **加密档案能改主密码**（`Db::rekey`）：主界面顶栏多一个 "Settings"，输两遍新密码，用文件头原来的盐派生新密钥后 `PRAGMA rekey`；未加密的档案写明要新建一份加密档案才能设密码。
+- **新建档案后直接进主界面**（改前新建加密档案后还要再输一遍密码解锁）
+- **主题换成自定义的近黑 "AM Black"**（`app_theme`；改前是 TokyoNight）
+- **分组改名的 ✎、✓、× 换成 "Edit"、"OK"、"Cancel"**
+- **开始页去掉 "A profile is a .db file you choose the location for." 一句**
+- 合计：改了 3 个 .rs 文件（新增 1 个），加 565 行、删 87 行；数据和配置文件：`Cargo.lock`；依赖：`iced` 打开 `tokio` 特性（自动锁定的定时器要用）；还没有测试。
+
 ## Beta 3: 修复新建的加密档案解不了锁；分组能改名
 
 - **新建的加密档案能解锁了：`PRAGMA cipher_salt` 改在 `PRAGMA key` 之后设**（`Db::open`；改前先设盐，SQLCipher 新建文件时不认，文件头还是它自己随机生成的盐，按文件头派生出的密钥对不上）：Beta 2 建的加密档案仍然解不了锁（当时的 Argon2 盐没存下来）。
