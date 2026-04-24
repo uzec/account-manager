@@ -1,5 +1,18 @@
 # 变更记录
 
+## Beta 6: 自动锁定按档案设置；快速添加字段
+
+- **自动锁定改成每份档案各设各的，存在档案里**（`AutoLockTimeout` 挪进 `main.rs`，`config.rs` 删掉；`prefs` 表的 `auto_lock_seconds`）
+  - 每个档案标签页各自计时，只有在这个标签页里的操作算数，到时只锁这一个（改前一个设置管所有标签页，到时一起锁）。
+  - 不再读写 `~/.config/account-manager/config.conf`，那里的设置不搬过来；没设过的档案是 Never。
+- **编辑账户时有一排"快速添加"按钮，点一下加一行键已填好的字段**（`AddFieldWithKey`）
+  - 默认 email、username、region、phone、id、notes。
+  - 设置页 "Quick Add Presets" 能加、删、恢复默认，按档案存在 `prefs` 表的 `quick_add`。
+- **编辑账户时回车跳到下一个框**（`EditFocusNext`）：网站 → 第一行的键 → 值 → 下一行的键……在最后一个值上回车保存（改前在网站框回车直接保存）。
+- **操作列的宽度不再能调，固定 180 点**（`col.actions` 不再读）
+- **去掉打开时的旧档案升级**（`Db::migrate_legacy_columns` 和补 `pinned` 列的那句删掉）：Beta 1 之前的 Email 等四列不再搬进字段；Beta 5 之前建、没用 Beta 5 打开过的档案缺 `pinned` 列，账户列表是空的，保存账户失败。
+- 合计：改了 3 个 .rs 文件（删掉 1 个），加 323 行、删 209 行；数据和配置文件：无；依赖不变；还没有测试。
+
 ## Beta 5: 账户置顶；列宽能调
 
 - **账户能置顶**（`accounts` 表加 `pinned` 列，`Db::set_pinned`）
