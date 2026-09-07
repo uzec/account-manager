@@ -1,5 +1,19 @@
 # 变更记录
 
+## Beta 9: 键盘快捷键；设置页分两栏
+
+- **键盘快捷键**（`Shortcut`、`ShortcutAction`、`ShortcutSettings`，`iced::keyboard::on_key_press`）
+  - 不带修饰键的单键：N 新建账户、F 跳到搜索框、S 保存账户、L 锁定、`,` 打开设置、T 新标签页、W 关掉当前标签页，1–9 切到第几个标签页。
+  - Tab 跳到下一个输入框；Esc 关掉开着的分组菜单、改名框、设置页或编辑页（一次一个），在新建、解锁页回到开始页。
+  - 对应的按钮和搜索框的占位文字后面写着键，如 "Lock  [L]"。
+  - 设置里能改这七个键（一个非空白字符，1–9 留给标签页，不能和别的重复）、恢复默认，或整个关掉；关掉后只剩 Tab 和 Esc。
+  - 快捷键所有档案共用，改了马上存进 macOS 的 `~/Library/Application Support/Account Manager/settings.conf`（别的系统在 `$XDG_CONFIG_HOME/account-manager/settings.conf`，没有这个变量时是当前目录的 `account-manager-settings.conf`）；存不进去时设置页显示 "Save failed: …"。
+- **设置页分成 App 和 Profile 两栏**（`SettingsSection`；改前全在一页）：App 是这台机器上所有档案共用的（快捷键），Profile 是存在当前档案里的（自动锁定、改主密码、快速添加）；打开设置时在 App 栏。
+- **搜索框旁边显示结果数和 "Clear"**：没搜时写 "N total"，搜时写 "M of N"；"Clear" 清空搜索词并回到搜索框。标题改成 "Accounts · N"。
+- 测试新增 2 个：
+  - 快捷键 2 个：防的是默认键不合法或互相重复、1–9 能被设成快捷键。
+- 合计：改了 1 个 .rs 文件，加 677 行、删 39 行；数据和配置文件：无；依赖不变；测试从 0 个变成 2 个。
+
 ## Beta 8: 设置页的 Back 挪到标题右边；整理代码格式
 
 - **设置页的 "Back" 挪到标题右边**（改前在页面最下面）
